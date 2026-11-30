@@ -54,7 +54,7 @@ export function Gallery({ cats, status, hasMore, sentinelRef, onRetry, onOpen }:
       {hasMore && status !== "error" && <div ref={sentinelRef} aria-hidden className="h-px" />}
 
       {!hasMore && !isEmpty && (
-        <p className="py-10 text-center font-hand text-2xl text-ink-soft">That&apos;s every cat so far. 🐾</p>
+        <p className="py-10 text-center font-hand text-2xl text-ink-soft">That&apos;s every cat so far.</p>
       )}
     </section>
   );

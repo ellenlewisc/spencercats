@@ -14,7 +14,6 @@ import { Gallery } from "./gallery";
 import { Hero } from "./hero";
 import { Masthead } from "./masthead";
 import { MeowLayer } from "./meow-layer";
-import { SiteFooter } from "./site-footer";
 import { UploadDialog } from "./upload-dialog";
 
 export function CatScrapbook() {
@@ -66,7 +65,6 @@ export function CatScrapbook() {
             }}
           />
         </main>
-        <SiteFooter />
         <MeowLayer meows={meows} />
       </div>
 

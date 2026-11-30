@@ -59,7 +59,7 @@ export function UploadDialog({ open, onClose, onUploaded }: UploadDialogProps) {
       if (prepared.blob.size > MAX_UPLOAD_BYTES) throw new Error("That photo is too big, even after resizing.");
       const cat = await uploadCat(prepared.blob, prepared.fileName, caption);
       onUploaded(cat);
-      toast.success("New cat added to the scrapbook 🐾");
+      toast.success("New cat added to the scrapbook");
       reset();
       onClose();
     } catch (error) {
