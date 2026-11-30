@@ -50,7 +50,7 @@ export function CatScrapbook() {
           <Hero onMeow={spawnMeow} />
 
           <div className="mb-8 flex items-end justify-between gap-4 border-b-2 border-ink pb-3">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">The cat files</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">The cats</h2>
             <p className="hidden font-hand text-2xl text-ink-soft sm:block">tap a photo for a closer look</p>
           </div>
 

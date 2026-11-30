@@ -9,6 +9,7 @@ import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 import { toast } from "sonner";
 import { updateCaption } from "@/lib/api-client";
+import { viewerImageUrl } from "@/lib/image-url";
 import { MAX_CAPTION_LENGTH } from "@/lib/storage";
 import type { CatImage } from "@/lib/types";
 
@@ -82,7 +83,11 @@ export function CatLightbox({
         setDraft(null);
         onClose();
       }}
-      slides={cats.map((cat) => ({ src: cat.url, alt: cat.caption || "A cat photo", description: cat.caption }))}
+      slides={cats.map((cat) => ({
+        src: viewerImageUrl(cat.url),
+        alt: cat.caption || "A cat photo",
+        description: cat.caption,
+      }))}
       plugins={[Captions, Counter]}
       carousel={{ finite: true }}
       captions={{ descriptionTextAlign: "center", descriptionMaxLines: 4 }}

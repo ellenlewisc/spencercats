@@ -5,6 +5,7 @@ import sharp from "sharp";
 
 const BUCKET = "cat-images";
 const BACKUP_DIR = "upload-backup";
+const MAX_DIMENSION = 2400;
 const apply = process.argv.includes("--apply");
 
 const url = process.env.SUPABASE_URL;
@@ -27,7 +28,9 @@ async function listAll() {
 }
 
 function reencode(input, format) {
-  const pipeline = sharp(input).rotate();
+  const pipeline = sharp(input)
+    .rotate()
+    .resize({ width: MAX_DIMENSION, height: MAX_DIMENSION, fit: "inside", withoutEnlargement: true });
   if (format === "png") return pipeline.png({ compressionLevel: 9 }).toBuffer();
   if (format === "webp") return pipeline.webp({ quality: 88 }).toBuffer();
   return pipeline.jpeg({ quality: 90, mozjpeg: true }).toBuffer();
@@ -47,11 +50,14 @@ for (const file of files) {
   }
   const input = Buffer.from(await blob.arrayBuffer());
   const meta = await sharp(input).metadata();
-  if (!meta.exif && !meta.xmp && !meta.iptc) continue;
+  const hasMetadata = Boolean(meta.exif || meta.xmp || meta.iptc);
+  const oversized = Math.max(meta.width ?? 0, meta.height ?? 0) > MAX_DIMENSION;
+  if (!hasMetadata && !oversized) continue;
 
   dirty++;
+  const reasons = [hasMetadata && "metadata", oversized && `${meta.width}x${meta.height}`].filter(Boolean).join(", ");
   if (!apply) {
-    console.log(`would clean ${file.name} (${meta.format})`);
+    console.log(`would clean ${file.name} (${reasons})`);
     continue;
   }
 
@@ -70,10 +76,10 @@ for (const file of files) {
     continue;
   }
   cleaned++;
-  console.log(`cleaned ${file.name}`);
+  console.log(`cleaned ${file.name}: ${(input.length / 1048576).toFixed(1)} MB -> ${(output.length / 1048576).toFixed(1)} MB`);
 }
 
-console.log(`\n${files.length} photo(s) checked, ${dirty} had metadata.`);
+console.log(`\n${files.length} photo(s) checked, ${dirty} need metadata removed or resizing.`);
 if (apply) {
   console.log(`${cleaned} cleaned. Originals were saved to ./${BACKUP_DIR}/ and still contain location data: delete that folder once you've checked the site.`);
 } else if (dirty > 0) {

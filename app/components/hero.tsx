@@ -19,11 +19,7 @@ export function Hero({ onMeow }: HeroProps) {
         </h1>
         <p className="mt-6 inline-block -rotate-3 rounded-xl border-2 border-ink bg-blush px-4 py-1.5 font-hand text-3xl shadow-hard-sm">
           meow meow pspspsi
-        </p>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-          A little scrapbook of Spencer and cats.
-        </p>
-      </div>
+        </p>      </div>
 
       <button
         type="button"
