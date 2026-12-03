@@ -12,7 +12,9 @@
   --tangerine-soft: #ffd9bf;
   --blush: #f5b9a8;
   --tape: rgb(247 214 140 / 0.78);
-  --grain-opacity: 0.35;
+  --photo: #fffdf8;
+  --photo-ink: #1f1a14;
+  --photo-empty: #ece3d4;
   color-scheme: light;
 }
 
@@ -25,8 +27,10 @@
   --tangerine: #ff8a3d;
   --tangerine-soft: #4a2c18;
   --blush: #8a4a3c;
-  --tape: rgb(255 138 61 / 0.45);
-  --grain-opacity: 0.18;
+  --tape: rgb(240 190 110 / 0.7);
+  --photo: #f1e9dc;
+  --photo-ink: #1f1a14;
+  --photo-empty: #ddd3c3;
   color-scheme: dark;
 }
 
@@ -40,6 +44,9 @@
   --color-tangerine-soft: var(--tangerine-soft);
   --color-blush: var(--blush);
   --color-tape: var(--tape);
+  --color-photo: var(--photo);
+  --color-photo-ink: var(--photo-ink);
+  --color-photo-empty: var(--photo-empty);
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
@@ -88,16 +95,6 @@
     overflow-x: clip;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
   ::selection {
     background: var(--tangerine);
     color: var(--ink);
@@ -117,7 +114,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-ink px-5 font-sans text-sm font-bold tracking-wide text-ink shadow-hard-sm transition-[transform,box-shadow,background-color] duration-150 select-none;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-ink px-5 font-sans text-sm font-semibold tracking-wide text-ink shadow-hard-sm transition-[transform,box-shadow,background-color] duration-150 select-none;
     @apply hover:-translate-x-px hover:-translate-y-px hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
     @apply disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none;
   }
@@ -139,6 +136,6 @@
   }
 
   .label {
-    @apply mb-1.5 block text-sm font-bold text-ink;
+    @apply mb-2 block text-sm font-semibold text-ink;
   }
 }

@@ -17,26 +17,26 @@ export function Hero({ onMeow }: HeroProps) {
           <br />
           <span className="text-tangerine">&amp;</span> Cats
         </h1>
-        <p className="mt-6 inline-block -rotate-3 rounded-xl border-2 border-ink bg-blush px-4 py-1.5 font-hand text-3xl shadow-hard-sm">
+        <p className="mt-6 inline-block -rotate-3 rounded-xl border-2 border-ink bg-blush px-4 py-2 font-hand text-3xl shadow-hard-sm">
           meow meow pspspsi
-        </p>      </div>
+        </p>
+      </div>
 
       <button
         type="button"
         onClick={(event) => onMeow(...meowPoint(event))}
         aria-label="Pet the cat"
-        className="group relative mx-auto aspect-square w-[min(70vw,22rem)] cursor-pointer rounded-full"
+        className="group relative mx-auto aspect-square w-[min(60vw,16rem)] cursor-pointer rounded-full md:w-[22rem]"
       >
-        <span aria-hidden className="absolute inset-[8%] rounded-full border-2 border-dashed border-ink/30 bg-tangerine-soft" />
         <Image
           src={catSticker}
           alt=""
           priority
-          sizes="(max-width: 768px) 70vw, 22rem"
+          sizes="(max-width: 768px) 60vw, 22rem"
           className="relative h-full w-full object-contain drop-shadow-[4px_6px_0_var(--ink)] transition-transform duration-300 group-hover:-rotate-3 group-active:scale-95 motion-reduce:transition-none"
         />
         <span className="absolute right-[6%] bottom-[10%] rotate-6 rounded-full border-2 border-ink bg-card px-3 py-1 font-hand text-xl shadow-hard-sm">
-          pet me!
+          pet me
         </span>
       </button>
     </section>

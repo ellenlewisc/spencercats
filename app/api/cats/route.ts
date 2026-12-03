@@ -1,8 +1,10 @@
+import { revalidatePath } from "next/cache";
 import sharp from "sharp";
 import { normalizeCaption } from "@/lib/caption";
+import { listCats } from "@/lib/cats";
 import { DEFAULT_PAGE_SIZE, MAX_CAPTION_LENGTH, MAX_IMAGE_DIMENSION, MAX_PAGE_SIZE, MAX_UPLOAD_BYTES } from "@/lib/storage";
 import { catsBucket, catsTable, jsonError, requireAdmin, toCatImage } from "@/lib/supabase-server";
-import type { CatImage, CatPage } from "@/lib/types";
+import type { CatImage } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,28 +18,14 @@ export async function GET(req: Request) {
   const limit = clampInt(searchParams.get("limit"), DEFAULT_PAGE_SIZE, 1, MAX_PAGE_SIZE);
   const before = searchParams.get("before");
 
-  let query = catsTable()
-    .select("key, caption, uploaded_at")
-    .order("uploaded_at", { ascending: false })
-    .limit(limit);
+  if (before && Number.isNaN(Date.parse(before))) return jsonError("Invalid cursor.", 400);
 
-  if (before) {
-    if (Number.isNaN(Date.parse(before))) return jsonError("Invalid cursor.", 400);
-    query = query.lt("uploaded_at", before);
-  }
-
-  const { data, error } = await query;
-  if (error) {
-    console.error("List cats failed:", error);
+  try {
+    return Response.json(await listCats(limit, before), { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error(error);
     return jsonError("Couldn't load the cats.", 500);
   }
-
-  const cats = data.map(toCatImage);
-  const body: CatPage = {
-    cats,
-    nextCursor: cats.length === limit ? (cats.at(-1)?.uploadedAt ?? null) : null,
-  };
-  return Response.json(body, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(req: Request) {
@@ -99,6 +87,7 @@ export async function POST(req: Request) {
     return jsonError("Couldn't save the photo.", 500);
   }
 
+  revalidatePath("/");
   const cat: CatImage = toCatImage(data);
   return Response.json(cat, { status: 201 });
 }

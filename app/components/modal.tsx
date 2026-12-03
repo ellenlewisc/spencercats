@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { X } from "lucide-react";
 
 interface ModalProps {
   open: boolean;
@@ -49,9 +50,9 @@ export function Modal({ open, onClose, title, children, footer, busy = false }: 
             onClick={onClose}
             disabled={busy}
             aria-label="Close"
-            className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-2xl leading-none text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink disabled:opacity-40"
+            className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink disabled:opacity-40"
           >
-            ×
+            <X aria-hidden size={18} strokeWidth={1.5} />
           </button>
         </div>
         {children}

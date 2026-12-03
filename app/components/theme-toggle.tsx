@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/use-theme";
 
 export function ThemeToggle() {
@@ -12,10 +13,10 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme ? `Switch to ${next} mode` : "Toggle colour theme"}
       title={theme ? `Switch to ${next} mode` : undefined}
-      className="btn btn-quiet size-11 px-0 text-lg"
+      className="grid size-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
     >
-      <span aria-hidden className="dark:hidden">🌙</span>
-      <span aria-hidden className="hidden dark:inline">☀️</span>
+      <Moon aria-hidden size={18} strokeWidth={1.5} className="dark:hidden" />
+      <Sun aria-hidden size={18} strokeWidth={1.5} className="hidden dark:block" />
     </button>
   );
 }

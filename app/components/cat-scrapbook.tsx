@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import { toast } from "sonner";
 import { deleteCat } from "@/lib/api-client";
-import type { CatImage } from "@/lib/types";
+import type { CatImage, CatPage } from "@/lib/types";
 import { useAdmin } from "../hooks/use-admin";
 import { useCatFeed } from "../hooks/use-cat-feed";
 import { meowPoint, useMeows } from "../hooks/use-meows";
@@ -16,9 +17,10 @@ import { Masthead } from "./masthead";
 import { MeowLayer } from "./meow-layer";
 import { UploadDialog } from "./upload-dialog";
 
-export function CatScrapbook() {
+export function CatScrapbook({ initialPage }: { initialPage: CatPage | null }) {
   const { user, isAdmin, signOut } = useAdmin();
-  const feed = useCatFeed();
+  const feed = useCatFeed(initialPage);
+  const [serverRenderedCount] = useState(initialPage?.cats.length ?? 0);
   const { meows, spawnMeow } = useMeows();
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -59,6 +61,7 @@ export function CatScrapbook() {
             hasMore={feed.hasMore}
             sentinelRef={feed.sentinelRef}
             onRetry={feed.retry}
+            serverRenderedCount={serverRenderedCount}
             onOpen={(index, event) => {
               spawnMeow(...meowPoint(event));
               setLightboxIndex(index);
@@ -74,7 +77,7 @@ export function CatScrapbook() {
           onClick={() => setUploadOpen(true)}
           className="btn btn-primary fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 h-14 px-6 text-base shadow-hard sm:right-8 sm:bottom-8"
         >
-          <span aria-hidden className="text-xl leading-none">+</span> Add a cat
+          <Plus aria-hidden size={18} strokeWidth={2} /> Add a cat
         </button>
       )}
 

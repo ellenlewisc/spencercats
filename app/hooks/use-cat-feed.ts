@@ -2,17 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchCats } from "@/lib/api-client";
-import type { CatImage } from "@/lib/types";
+import type { CatImage, CatPage } from "@/lib/types";
 
 type Status = "loading" | "idle" | "error";
 
-export function useCatFeed() {
-  const [cats, setCats] = useState<CatImage[]>([]);
-  const [status, setStatus] = useState<Status>("loading");
-  const [hasMore, setHasMore] = useState(true);
-  const cursorRef = useRef<string | null>(null);
+export function useCatFeed(initialPage: CatPage | null) {
+  const [cats, setCats] = useState<CatImage[]>(initialPage?.cats ?? []);
+  const [status, setStatus] = useState<Status>(initialPage ? "idle" : "loading");
+  const [hasMore, setHasMore] = useState(initialPage ? initialPage.nextCursor !== null : true);
+  const cursorRef = useRef<string | null>(initialPage?.nextCursor ?? null);
   const inFlightRef = useRef(false);
-  const hasMoreRef = useRef(true);
+  const hasMoreRef = useRef(initialPage ? initialPage.nextCursor !== null : true);
+  const serverRenderedRef = useRef(initialPage !== null);
 
   const loadMore = useCallback(async () => {
     if (inFlightRef.current || !hasMoreRef.current) return;
@@ -42,7 +43,7 @@ export function useCatFeed() {
   }, [loadMore]);
 
   useEffect(() => {
-    void loadMore();
+    if (!serverRenderedRef.current) void loadMore();
   }, [loadMore]);
 
   // Recreated per status change so a sentinel that stays on screen after a load still triggers the next page.

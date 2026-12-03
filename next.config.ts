@@ -33,6 +33,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
+    // Photos rarely change, so resized copies are kept for 31 days instead of the 4-hour default.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

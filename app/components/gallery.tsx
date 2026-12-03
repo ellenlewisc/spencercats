@@ -9,18 +9,19 @@ interface GalleryProps {
   hasMore: boolean;
   sentinelRef: (node: HTMLElement | null) => void;
   onRetry: () => void;
+  serverRenderedCount: number;
   onOpen: (index: number, event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 const SKELETON_HEIGHTS = ["h-64", "h-80", "h-56", "h-72"];
 
-export function Gallery({ cats, status, hasMore, sentinelRef, onRetry, onOpen }: GalleryProps) {
+export function Gallery({ cats, status, hasMore, sentinelRef, onRetry, serverRenderedCount, onOpen }: GalleryProps) {
   const isEmpty = cats.length === 0;
 
   if (isEmpty && status === "idle") {
     return (
       <p className="mx-auto max-w-sm py-16 text-center font-hand text-3xl text-ink-soft">
-        No cats yet. They&apos;re probably napping. 💤
+        No cats yet. They&apos;re probably napping.
       </p>
     );
   }
@@ -29,13 +30,19 @@ export function Gallery({ cats, status, hasMore, sentinelRef, onRetry, onOpen }:
     <section aria-label="Cat photos">
       <ul className="columns-2 gap-4 sm:columns-3 sm:gap-7 lg:columns-4">
         {cats.map((cat, index) => (
-          <Polaroid key={cat.key} cat={cat} index={index} onOpen={(event) => onOpen(index, event)} />
+          <Polaroid
+            key={cat.key}
+            cat={cat}
+            index={index}
+            animateIn={index >= serverRenderedCount}
+            onOpen={(event) => onOpen(index, event)}
+          />
         ))}
         {status === "loading" &&
           SKELETON_HEIGHTS.map((height, i) => (
             <li key={`skeleton-${i}`} aria-hidden className="mb-6 break-inside-avoid sm:mb-8">
-              <div className="rounded-[3px] bg-card p-2.5 pb-10 shadow-photo">
-                <div className={`${height} animate-pulse rounded-[2px] bg-paper-deep`} />
+              <div className="rounded-[3px] bg-photo p-3 pb-10 shadow-photo">
+                <div className={`${height} animate-pulse rounded-[2px] bg-photo-empty`} />
               </div>
             </li>
           ))}
@@ -54,7 +61,7 @@ export function Gallery({ cats, status, hasMore, sentinelRef, onRetry, onOpen }:
       {hasMore && status !== "error" && <div ref={sentinelRef} aria-hidden className="h-px" />}
 
       {!hasMore && !isEmpty && (
-        <p className="py-10 text-center font-hand text-2xl text-ink-soft">That&apos;s every cat so far.</p>
+        <p className="py-10 text-center font-hand text-2xl text-ink-soft">That&apos;s every cat so far</p>
       )}
     </section>
   );

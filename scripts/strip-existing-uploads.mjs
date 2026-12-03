@@ -69,7 +69,7 @@ for (const file of files) {
   const { error: uploadError } = await storage.upload(file.name, output, {
     upsert: true,
     contentType: file.metadata?.mimetype ?? `image/${meta.format}`,
-    cacheControl: "3600",
+    cacheControl: "31536000",
   });
   if (uploadError) {
     console.error(`failed ${file.name}: ${uploadError.message}`);

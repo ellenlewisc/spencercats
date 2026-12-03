@@ -22,7 +22,7 @@ export default function LoginPage() {
     <main className="mx-auto grid min-h-dvh max-w-5xl items-center gap-12 px-4 py-10 md:grid-cols-2 md:px-8">
       <div aria-hidden className="relative mx-auto hidden h-96 w-64 md:block">
         {STACK.map(({ src, className }) => (
-          <div key={src.src} className={`absolute inset-0 bg-card p-3 pb-12 shadow-photo-lift ${className}`}>
+          <div key={src.src} className={`absolute inset-0 bg-photo p-3 pb-12 shadow-photo-lift ${className}`}>
             <Image src={src} alt="" sizes="16rem" placeholder="blur" className="h-full w-full object-cover" />
           </div>
         ))}

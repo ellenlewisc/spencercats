@@ -64,7 +64,7 @@ export function LoginForm() {
         />
       </div>
       {error && (
-        <p role="alert" className="rounded-xl border-2 border-ink bg-blush px-4 py-2.5 text-sm font-semibold">
+        <p role="alert" className="rounded-xl border-2 border-ink bg-blush px-4 py-3 text-sm font-semibold">
           {error}
         </p>
       )}

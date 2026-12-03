@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { ImagePlus } from "lucide-react";
 import { toast } from "sonner";
 import { uploadCat } from "@/lib/api-client";
 import { prepareImage } from "@/lib/prepare-image";
@@ -118,10 +119,10 @@ export function UploadDialog({ open, onClose, onUploaded }: UploadDialogProps) {
             </>
           ) : (
             <>
-              <span className="grid size-14 place-items-center rounded-full border-2 border-ink bg-card text-3xl shadow-hard-sm transition-transform group-hover:-rotate-6">
-                📸
+              <span className="grid size-14 place-items-center rounded-full border-2 border-ink bg-card text-ink shadow-hard-sm transition-transform group-hover:-rotate-6">
+                <ImagePlus aria-hidden size={24} strokeWidth={1.5} />
               </span>
-              <span className="font-display text-lg font-bold">Drop a photo here</span>
+              <span className="font-display text-lg font-semibold">Drop a photo here</span>
               <span className="text-sm text-ink-soft">or tap to choose one. Location data is removed automatically.</span>
             </>
           )}

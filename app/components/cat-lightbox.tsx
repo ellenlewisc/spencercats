@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
+import Lightbox, { type ContainerRect, type SlideImage } from "yet-another-react-lightbox";
 import Captions from "yet-another-react-lightbox/plugins/captions";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 import "yet-another-react-lightbox/styles.css";
@@ -9,9 +9,15 @@ import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 import { toast } from "sonner";
 import { updateCaption } from "@/lib/api-client";
-import { viewerImageUrl } from "@/lib/image-url";
+import { gridCopyFor, viewerImageUrl } from "@/lib/image-url";
 import { MAX_CAPTION_LENGTH } from "@/lib/storage";
 import type { CatImage } from "@/lib/types";
+
+declare module "yet-another-react-lightbox" {
+  interface SlideImage {
+    originalSrc?: string;
+  }
+}
 
 interface CatLightboxProps {
   cats: CatImage[];
@@ -59,7 +65,7 @@ export function CatLightbox({
         <button
           key="edit"
           type="button"
-          className="yarl__button font-sans text-sm font-bold"
+          className="yarl__button font-sans text-sm font-semibold"
           onClick={() => setDraft(current?.caption ?? "")}
         >
           Edit caption
@@ -67,7 +73,7 @@ export function CatLightbox({
         <button
           key="delete"
           type="button"
-          className="yarl__button font-sans text-sm font-bold"
+          className="yarl__button font-sans text-sm font-semibold"
           onClick={() => current && onRequestDelete(current)}
         >
           Delete
@@ -85,6 +91,7 @@ export function CatLightbox({
       }}
       slides={cats.map((cat) => ({
         src: viewerImageUrl(cat.url),
+        originalSrc: cat.url,
         alt: cat.caption || "A cat photo",
         description: cat.caption,
       }))}
@@ -105,6 +112,7 @@ export function CatLightbox({
         },
       }}
       render={{
+        slide: ({ slide, rect }) => <ProgressiveSlide key={slide.src} slide={slide as SlideImage} rect={rect} />,
         controls: () =>
           draft === null ? null : (
             <form
@@ -140,5 +148,28 @@ export function CatLightbox({
           ),
       }}
     />
+  );
+}
+
+// Shows the already-downloaded grid copy at once, then fades the sharper version in over it.
+function ProgressiveSlide({ slide, rect }: { slide: SlideImage; rect: ContainerRect }) {
+  const [sharpLoaded, setSharpLoaded] = useState(false);
+  const preview = slide.originalSrc ? gridCopyFor(slide.originalSrc) : undefined;
+  const imageClass = "absolute inset-0 h-full w-full object-contain select-none";
+
+  return (
+    <div className="relative" style={{ width: rect.width, height: rect.height }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- both URLs are already optimizer outputs */}
+      {preview && !sharpLoaded && <img src={preview} alt="" aria-hidden draggable={false} className={imageClass} />}
+      {/* eslint-disable-next-line @next/next/no-img-element -- both URLs are already optimizer outputs */}
+      <img
+        src={slide.src}
+        alt={slide.alt ?? ""}
+        draggable={false}
+        decoding="async"
+        onLoad={() => setSharpLoaded(true)}
+        className={`${imageClass} transition-opacity duration-200 ${sharpLoaded || !preview ? "opacity-100" : "opacity-0"}`}
+      />
+    </div>
   );
 }

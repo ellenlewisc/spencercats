@@ -9,7 +9,7 @@ export function MeowLayer({ meows }: { meows: Meow[] }) {
           style={{ left: x, top: y }}
           className="absolute animate-meow rounded-full border-2 border-ink bg-card px-3 py-1 font-hand text-2xl whitespace-nowrap shadow-hard-sm motion-reduce:animate-none motion-reduce:opacity-0"
         >
-          Meow 🐱
+          Meow
         </span>
       ))}
     </div>

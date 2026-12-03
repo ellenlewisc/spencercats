@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { normalizeCaption } from "@/lib/caption";
 import { MAX_CAPTION_LENGTH } from "@/lib/storage";
 import { catsBucket, catsTable, jsonError, requireAdmin } from "@/lib/supabase-server";
@@ -33,6 +34,7 @@ export async function PATCH(req: Request, { params }: Context) {
   }
   if (data.length === 0) return jsonError("Unknown photo.", 404);
 
+  revalidatePath("/");
   return Response.json({ key, caption });
 }
 
@@ -49,6 +51,7 @@ export async function DELETE(req: Request, { params }: Context) {
     return jsonError("Couldn't delete the photo.", 500);
   }
   if (data.length === 0) return jsonError("Unknown photo.", 404);
+  revalidatePath("/");
 
   // The row is gone, so the gallery is consistent even if the file removal below fails.
   const { error: storageError } = await catsBucket().remove([key]);
